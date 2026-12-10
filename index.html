@@ -432,6 +432,75 @@
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
   }
   .actions button .icon{font-size:16px;line-height:1}
+
+                                                                                                                                 
+  #doorbtn{display:none;width:100%;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+           padding:15px 10px;min-height:66px;font-size:14px;letter-spacing:.34em;transition:opacity 1.4s ease}
+  #doorbtn .sub{font-size:9.5px;letter-spacing:.05em;text-transform:none;color:var(--dim)}
+  body:not(.kid):not(.panic) #doorbtn{display:flex}
+  body:not(.kid):not(.panic) .actions{display:none}
+  .panicrow{display:flex;justify-content:flex-end;transition:opacity 1.4s ease}
+  body.kid .panicrow{display:none}
+  #b-panic{min-height:0;padding:6px 12px;font-size:9px;letter-spacing:.14em;border-radius:999px;box-shadow:none;
+           border-color:var(--faint);color:var(--dim)}
+  body.panic #b-panic{border-color:var(--bloom);color:var(--bloom)}
+  #doorway{display:none;padding:0 12px 10px;text-align:center}
+  body.doorway #doorway{display:block}
+  body.doorway #thought{opacity:0 !important;pointer-events:none}
+  body.doorway .statusline{display:none}
+  body.doorway header,body.doorway #doorbtn,body.doorway .actions,body.doorway .panicrow,
+  body.doorway .vibes,body.doorway footer{opacity:.08;pointer-events:none}
+  #dw-phase{font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--dim);min-height:13px}
+  #dw-say{font-size:13px;line-height:1.55;min-height:42px;padding:4px 6px 0;transition:opacity .3s ease;white-space:pre-line}
+  #dw-say.fade{opacity:0}
+  .dw-beats{display:flex;justify-content:center;gap:8px;margin:6px 0 2px}
+  .dw-beats i{width:7px;height:7px;border-radius:50%;background:var(--faint);transition:background .4s,transform .4s}
+  .dw-beats i.now{background:var(--leaf);transform:scale(1.35)}
+  .dw-beats i.done{background:var(--leaf)}
+  #dw-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:6px}
+  #dw-chips button{min-height:40px;padding:8px 13px;font-size:11px;letter-spacing:.05em;text-transform:none;animation:dwPop .35s ease-out both}
+  @keyframes dwPop{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
+  #dw-leave{min-height:0;margin-top:8px;padding:4px 10px;font-size:9px;letter-spacing:.14em;box-shadow:none;border-color:transparent;color:var(--dim)}
+  #jordheft{transform-origin:140px 228px;transition:transform .55s cubic-bezier(.3,1.6,.5,1)}
+  #jordheft.dw-strain{transform:translateY(4px) scaleY(.94);transition:transform .7s ease-out}
+  #jordheft.dw-light{transform:translateY(-7px)}
+  #arm-l.dw-hold{animation:dwHoldL .6s ease-out forwards}
+  #arm-r.dw-hold{animation:dwHoldR .6s ease-out forwards}
+  #arm-l.dw-release{animation:dwRelL 1.1s ease-in-out}
+  #arm-r.dw-release{animation:dwRelR 1.1s ease-in-out}
+  @keyframes dwHoldL{from{transform:translate(65.2px,172px) rotate(0)}to{transform:translate(65.2px,172px) rotate(118deg)}}
+  @keyframes dwHoldR{from{transform:translate(214.8px,172px) rotate(0)}to{transform:translate(214.8px,172px) rotate(-118deg)}}
+  @keyframes dwRelL{0%{transform:translate(65.2px,172px) rotate(118deg)}30%{transform:translate(65.2px,172px) rotate(150deg)}100%{transform:translate(65.2px,172px) rotate(0)}}
+  @keyframes dwRelR{0%{transform:translate(214.8px,172px) rotate(-118deg)}30%{transform:translate(214.8px,172px) rotate(-150deg)}100%{transform:translate(214.8px,172px) rotate(0)}}
+  .dw-dust{transform-box:fill-box;transform-origin:center;animation:dwDust .9s ease-out forwards}
+  @keyframes dwDust{from{opacity:.8;transform:translate(0,0) scale(.4)}to{opacity:0;transform:translate(var(--dx),-10px) scale(1.4)}}
+  .dw-grow{transform-box:fill-box;transform-origin:center bottom;animation:dwGrow 1.4s cubic-bezier(.2,1.4,.4,1) both}
+  @keyframes dwGrow{from{transform:scale(0)}to{transform:scale(1)}}
+  #dw-ground{transition:opacity 1.6s ease}
+  #dw-ground.gone{opacity:0}
+                                                                                    
+  #disco{opacity:0;transform:translateY(-70px);transition:transform 1.6s cubic-bezier(.3,1.3,.5,1),opacity .9s ease;pointer-events:none}
+  #disco.on{opacity:1;transform:none}
+  #disco .dc-facets{animation:dcSpin 1.4s steps(6) infinite}
+  @keyframes dcSpin{to{transform:translateX(-8px)}}
+  #disco .dc-spark{opacity:0;animation:dcTw 1.1s ease-in-out infinite}
+  @keyframes dcTw{50%{opacity:1}}
+                                                                                          
+  .gd-stone{position:absolute;transform:translate(-50%,-50%);cursor:pointer;z-index:0}
+  .gd-stone svg{width:30px;height:auto;display:block}
+  .gd-moss{position:absolute;transform:translate(-50%,-100%);cursor:pointer}
+  .gd-moss svg{width:54px;height:auto;display:block;overflow:visible}
+  .gd-sprout{position:absolute;transform:translate(-50%,-100%);cursor:pointer;z-index:0}
+  .gd-sprout svg{width:16px;height:auto;display:block}
+  .gd-pairheart{position:absolute;transform:translate(-50%,-100%);pointer-events:none;z-index:999;animation:gdPairBeat 3.2s ease-in-out infinite}
+  .gd-pairheart svg{width:14px;height:auto;display:block}
+  @keyframes gdPairBeat{0%,100%{opacity:.75}50%{opacity:1}}
+  @media (prefers-reduced-motion:reduce){
+    #arm-l.dw-hold,#arm-r.dw-hold,#arm-l.dw-release,#arm-r.dw-release,.dw-dust,.dw-grow,
+    #disco .dc-facets,#disco .dc-spark,.gd-pairheart,#dw-chips button{animation:none}
+    #disco .dc-spark{opacity:.8}
+    #jordheft,#disco{transition:none}
+  }
   button:hover{box-shadow:3px 3px 0 var(--leaf)}
   button:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--faint)}
   button:focus-visible{outline:2px solid var(--leaf);outline-offset:2px}
@@ -1036,8 +1105,28 @@
         </g>
 
         
+        
+        <g id="disco" aria-hidden="true">
+          <line x1="140" y1="-60" x2="140" y2="-26" stroke="var(--dim)" stroke-width="1"/>
+          <clipPath id="dc-clip"><circle cx="140" cy="-14" r="12"/></clipPath>
+          <circle cx="140" cy="-14" r="12" fill="var(--ghost)" stroke="var(--ink)" stroke-width="1.5"/>
+          <g clip-path="url(#dc-clip)" stroke="var(--dim)" stroke-width=".8">
+            <path d="M 128 -20 H 152 M 128 -14 H 152 M 128 -8 H 152"/>
+            <g class="dc-facets"><path d="M 126 -26 V -2 M 134 -26 V -2 M 142 -26 V -2 M 150 -26 V -2 M 158 -26 V -2"/></g>
+          </g>
+          <g stroke="none">
+            <path class="dc-spark" fill="#e0cb57" d="M 108 -2 l 1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5 -4 -4 -1.5 4 -1.5 z"/>
+            <path class="dc-spark" fill="#c58fd6" style="animation-delay:.4s" d="M 170 -22 l 1.2 3 3 1.2 -3 1.2 -1.2 3 -1.2 -3 -3 -1.2 3 -1.2 z"/>
+            <path class="dc-spark" fill="#5fb8bf" style="animation-delay:.8s" d="M 178 6 l 1.2 3 3 1.2 -3 1.2 -1.2 3 -1.2 -3 -3 -1.2 3 -1.2 z"/>
+            <path class="dc-spark" fill="#e2748a" style="animation-delay:.2s" d="M 98 -26 l 1.2 3 3 1.2 -3 1.2 -1.2 3 -1.2 -3 -3 -1.2 3 -1.2 z"/>
+            <path class="dc-spark" fill="#7bbf7a" style="animation-delay:.6s" d="M 196 -12 l 1.2 3 3 1.2 -3 1.2 -1.2 3 -1.2 -3 -3 -1.2 3 -1.2 z"/>
+          </g>
+        </g>
+
         <g id="jordlift" transform="translate(0,-8)">
         <g id="jordbob" class="bob">
+        
+        <g id="jordheft">
         <g id="orbbody">
           <g id="arm-l" transform="translate(65.2,172)" stroke="var(--ink)" stroke-width="2">
             <path d="M 0 0 q -13 5 -17 17"/>
@@ -1095,6 +1184,9 @@
             </g>
             <g id="e-closed" stroke-width="2.5">
               <path d="M 109 144 Q 117 149 125 144"/><path d="M 155 144 Q 163 149 171 144"/>
+            </g>
+            <g id="e-strain" stroke-width="2.4">
+              <path d="M 110 139 L 122 144 L 110 149"/><path d="M 170 139 L 158 144 L 170 149"/>
             </g>
             <g id="e-wide" stroke-width="2">
               <circle cx="117" cy="143" r="10.5"/><circle cx="163" cy="143" r="10.5"/>
@@ -1163,13 +1255,16 @@
           </g>
           </g>
         </g>
-        
+        <g id="dw-held"></g>
+        </g>
+
         <g id="frontfx"></g>
         </g>
         </g>
 
         <g id="flora"></g>
         <g id="objects"></g>
+        <g id="dw-ground"></g>
 
         <g id="t-zen" class="tier hidden">
           <g class="fluttering" stroke="var(--ink)" stroke-width="1.6">
@@ -1189,6 +1284,13 @@
         </g>
       </svg>
     </div>
+    <div id="doorway" aria-live="polite">
+      <div id="dw-phase"></div>
+      <div id="dw-say"></div>
+      <div class="dw-beats" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div id="dw-chips"></div>
+      <button id="dw-leave" class="small">step out</button>
+    </div>
     <div class="statusline"><span class="label">jord is</span><span id="jordis">arriving<span class="ard">.</span><span class="ard">.</span><span class="ard">.</span></span></div>
 
     <div id="modal" role="region" aria-label="Exercise">
@@ -1202,6 +1304,8 @@
     </div>
   </section>
 
+  <button id="doorbtn"><span class="dw-title">Doorway</span><span class="sub">one minute · arrive · set it down · turn toward</span></button>
+
   <section class="actions" aria-label="Check-in actions">
     <button id="b-breathe"><span class="icon">∿</span>Breathe</button>
     <button id="b-ground"><span class="icon">▽</span>Ground</button>
@@ -1211,6 +1315,8 @@
     <button id="b-enjoy"><span class="icon">✦</span>Enjoy</button>
     <button id="b-sit"><span class="icon">◯</span>Sit</button>
   </section>
+
+  <div class="panicrow"><button id="b-panic">PANIC! AT THE JORD DISCO</button></div>
 
   <section class="vibes" aria-label="Vibe log">
     <div class="row">
@@ -1234,7 +1340,7 @@
 
   <footer>
     <span id="orbitday">orbit day 1</span>
-    <span class="rev">v A.6</span>
+    <span class="rev">v B.1</span>
   </footer>
 </div>
 
@@ -1269,6 +1375,17 @@
         <option value="120">every 2 h</option>
       </select>
     </div>
+    <div class="row">
+      <span class="label">Doorway nudge</span>
+      <input type="time" id="doornudge" aria-label="Daily doorway nudge time" style="font:inherit;color:var(--ink);background:var(--panel);border:1.5px solid var(--faint);border-radius:8px;padding:4px 6px">
+    </div>
+    <div class="row">
+      <span id="doornudgehint" style="font-size:10px;color:var(--dim);letter-spacing:.05em">one gentle nudge a day for a doorway minute · clear it for none · in-page, like reminders</span>
+    </div>
+    <label class="row" style="cursor:pointer">
+      <span class="label">Doorway sound</span>
+      <input type="checkbox" id="doorsound">
+    </label>
     <div class="row">
       <span class="label">Garden resets</span>
       <select id="gardenreset" aria-label="Garden reset schedule">
@@ -1520,10 +1637,10 @@ let kidMode = store.get("kidMode", false);
                                                                          
 function kp(adult, kid){ return kidMode ? kid : adult; }
 
-const MISSION_ICON = {breathe:"∿",ground:"▽",accept:"✓",enjoy:"✦",sit:"◯",wish:"✿",giggle:"◠"};
+const MISSION_ICON = {doorway:"⌂",breathe:"∿",ground:"▽",accept:"✓",enjoy:"✦",sit:"◯",wish:"✿",giggle:"◠"};
                                                                                                                   
 const KID_SYM = {breathe:"∿",giggle:"◠",enjoy:"♥",sit:"✦",wish:"✿",ground:"▽",accept:"♡"};
-function logMission(type){
+function logMission(type, extra){
                                                                                                                                          
   if(!kidMode){
     missions.push({t:Date.now(), type});
@@ -1531,7 +1648,7 @@ function logMission(type){
     store.set("missions", missions);
   }
                                                                          
-  if(typeof plantGarden==="function" && plantGarden(type)){
+  if(typeof plantGarden==="function" && plantGarden(type, extra)){
     setTimeout(()=>think(pick([
       "something just grew. quietly. because you showed up.",
       "planted one for today. it'll keep growing while you do.",
@@ -2592,7 +2709,7 @@ const jordis=$("jordis"), toast=$("toast"),
       trends=$("trends"), settings=$("settings"),
       shelfPanel=$("shelf"), soundPanel=$("sound"), gardenPanel=$("garden");
 
-const EYES = ["open","happy","closed","wide","squint","side","sparkle","flat","chaos","wink","heart","lookleft","lookright","lookup","peer","uwu"];
+const EYES = ["open","happy","closed","wide","squint","side","sparkle","flat","chaos","wink","heart","lookleft","lookright","lookup","peer","uwu","strain"];
 const MOUTHS = ["smile","grin","o","flat","wavy","hmm","smirk","kiss"];
 const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -3516,6 +3633,330 @@ function endSit(early){
 }
 $("b-sit").addEventListener("click", ()=>{ sitting ? endSit(true) : startSit(); });
 
+                                                                             
+                                                                                                    
+                                                                                               
+                                                                                                     
+                                                                                           
+                               
+const DW_DOORS = {
+  kiddo:{label:"kiddo", col:"var(--bloom)",
+    pool:["be there, not just near","say yes to one silly thing","phone in the other room","let her lead for a bit",
+          "laugh at the same joke twice","get down to her height","slow is fine. slow is the point.","notice one thing she notices"],
+    kid:["this one's from big Jord. it says: I'm coming to play.","big Jord planted this. it means: you're my favourite.",
+         "from big Jord: phones away, silly time.","big Jord grew this one for you. it has a heart in the middle. like you.",
+         "this flower says: big Jord is on the way. get ready to giggle."]},
+  work:{label:"work", col:"var(--water)",
+    pool:["one thing at a time","good enough is the target","I do work. I am not the work.","start small, start now",
+          "leave on time","ask before assuming","the inbox is not the boss of me"],
+    kid:["big Jord planted this before work. it says: back soon.","a work flower. it's a bit serious. poke it and it giggles."]},
+  home:{label:"home", col:"var(--sun)",
+    pool:["slow down by one notch","leave the day at the door","notice one nice thing","be easy on everyone, me included","shoes off, shoulders down"],
+    kid:["big Jord planted this coming home. it says: home now. hi.","a coming-home flower. it smells like dinner."]},
+  rest:{label:"rest", col:"#9a88d8",
+    pool:["nothing to fix right now","rest counts","let it be quiet","do less, on purpose","the list can nap too"],
+    kid:["big Jord planted this for a rest. shh. it's sleepy.","a sleepy flower. it's dreaming about pancakes."]},
+  else:{label:"something else", col:"var(--leaf)",
+    pool:["go gently","arrive first, then do","one breath before I start","whatever it is, slowly"],
+    kid:["big Jord planted this one. it says: go gently.","a mystery flower from big Jord. nobody knows. that's the fun."]}
+};
+const DW_HEAVY = {
+  rock:`<g stroke="var(--ink)" stroke-width="2" fill="var(--ghost)"><path d="M -24 0 q -4 -18 10 -26 q 14 -8 26 -2 q 14 6 12 20 q -1 8 -6 8 Z"/></g><path d="M -10 -16 q 6 -3 12 0 M 4 -8 h 6" stroke="var(--dim)" stroke-width="1.3"/>`,
+  suitcase:`<g stroke="var(--ink)" stroke-width="2"><rect x="-24" y="-30" width="48" height="30" rx="4" fill="var(--ghost)"/><path d="M -8 -30 v -6 h 16 v 6"/><path d="M -24 -16 h 48" stroke="var(--dim)" stroke-width="1.3"/></g>`,
+  scroll:`<g stroke="var(--ink)" stroke-width="2" fill="var(--ghost)"><rect x="-26" y="-24" width="52" height="24" rx="2"/><circle cx="-26" cy="-12" r="5"/><circle cx="26" cy="-12" r="5"/></g><path d="M -18 -18 h 30 M -18 -12 h 36 M -18 -6 h 24" stroke="var(--dim)" stroke-width="1.2"/>`,
+  cloud:`<g stroke="var(--ink)" stroke-width="2" fill="var(--ghost)"><path d="M -22 0 q -10 0 -8 -10 q 2 -8 10 -6 q 2 -12 16 -10 q 10 2 10 10 q 12 -2 13 8 q 0 8 -9 8 Z"/></g><text x="0" y="-5" text-anchor="middle" font-size="7" fill="var(--dim)" stroke="none" font-family="inherit">500 kg</text>`,
+  backpack:`<g stroke="var(--ink)" stroke-width="2" fill="var(--ghost)"><path d="M -18 0 v -24 q 0 -10 18 -10 q 18 0 18 10 v 24 Z"/><rect x="-10" y="-16" width="20" height="10" rx="2"/></g><path d="M -6 -34 q 6 -6 12 0" stroke="var(--ink)" stroke-width="1.6"/>`,
+  anvil:`<g stroke="var(--ink)" stroke-width="2" fill="var(--ghost)"><path d="M -22 -24 h 36 q 8 0 12 -5 v 9 q -4 4 -12 4 h -6 v 6 h 6 v 10 h -34 v -10 h 6 v -6 h -8 Z"/></g>`
+};
+const DW_HEAVY_NAME = {rock:"rock", suitcase:"suitcase", scroll:"to-do scroll", cloud:"very heavy cloud", backpack:"backpack", anvil:"anvil"};
+                                                                
+const DW_HEAVY_TOP = {rock:[-26,14], suitcase:[-30,18], scroll:[-24,18], cloud:[-24,12], backpack:[-34,12], anvil:[-24,16]};
+const DW_QUIPS = [
+  "No need to carry that right now. It'll wait. It's a rock. Rocks are great at waiting.",
+  "Set down. Not thrown away. Just not in your arms.",
+  "Still there if you need it. For the next bit, you don't.",
+  "Oof. Right. That was heavier than it looked.",
+  "Heavy things make excellent doorstops.",
+  "Put down is not the same as given up.",
+  "You can pick it back up later. Most people find they need less of it.",
+  "Arms free. Look at that. Hands are for other things.",
+  "It's not going anywhere. Neither are you, for a minute.",
+  "I'll keep an eye on it. I'm round. I'm good at sitting next to things."
+];
+const DW_AFTER = [
+  "the heavy thing's in the garden now. it can get mossy without us.",
+  "doorway done. you're through. the rest is just the next bit.",
+  "that was a good minute. I'll be here for the next one.",
+  "I feel lighter and I didn't even carry it. imagine you."
+];
+const DW_NUDGE = [
+  "doorway o'clock. one minute with me?",
+  "you're about to switch to something. stand in the doorway with me first?",
+  "a minute, before the next thing?"
+];
+let dwRunning=false, dwTok=0, dwTapRes=null, dwLastQuip=-1, dwGroundT=null;
+let dwSound = store.get("doorSound", true);
+const dwHeft=$("jordheft"), dwHeld=$("dw-held"), dwGround=$("dw-ground");
+
+                                                                                                              
+let dwAc=null, dwMaster=null, dwFilt=null, dwVoices=[];
+function dwAudio(){
+  if(!dwSound) return;
+  try{
+    if(!dwAc){
+      const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+      dwAc=new AC(); dwMaster=dwAc.createGain(); dwMaster.gain.value=0;
+      dwFilt=dwAc.createBiquadFilter(); dwFilt.type="lowpass"; dwFilt.frequency.value=380; dwFilt.Q.value=3;
+      dwFilt.connect(dwMaster); dwMaster.connect(dwAc.destination);
+    }
+    if(dwAc.state==="suspended") dwAc.resume();
+  }catch(e){ dwAc=null; }
+}
+function dwRoot(){ return isNight() ? 98 : 130.81; }                                                      
+function dwPad(on){
+  if(!dwAc) return; const t=dwAc.currentTime;
+  dwMaster.gain.cancelScheduledValues(t); dwMaster.gain.setValueAtTime(dwMaster.gain.value,t);
+  if(on){
+    const r=dwRoot();
+    dwVoices=[r, r*1.5, r*2, r*2.52].map((f,i)=>{ const o=dwAc.createOscillator(), g=dwAc.createGain();
+      o.type=i%2?"triangle":"sine"; o.frequency.value=f; o.detune.value=(i-1.5)*4; g.gain.value=[.22,.12,.09,.05][i];
+      o.connect(g); g.connect(dwFilt); o.start(); return o; });
+    dwFilt.frequency.setValueAtTime(380,t);
+    dwMaster.gain.linearRampToValueAtTime(.45,t+2.5);
+  } else {
+    dwMaster.gain.linearRampToValueAtTime(0,t+3.5);
+    const v=dwVoices; dwVoices=[]; setTimeout(()=>v.forEach(o=>{ try{o.stop();}catch(e){} }),3800);
+  }
+}
+function dwTide(f,sec){ if(!dwAc) return; const t=dwAc.currentTime; dwFilt.frequency.cancelScheduledValues(t);
+  dwFilt.frequency.setValueAtTime(dwFilt.frequency.value,t); dwFilt.frequency.linearRampToValueAtTime(f,t+sec); }
+function dwBell(f,dur=2.6,vol=.12,at=0){ if(!dwAc) return; const t=dwAc.currentTime+at;
+  [1,2.01].forEach((m,i)=>{ const o=dwAc.createOscillator(), g=dwAc.createGain(); o.type="sine"; o.frequency.value=f*m;
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol/(i+1),t+.01); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g); g.connect(dwAc.destination); o.start(t); o.stop(t+dur+.1); }); }
+function dwThunk(){ if(!dwAc) return; const t=dwAc.currentTime;
+  const o=dwAc.createOscillator(), g=dwAc.createGain(); o.frequency.setValueAtTime(95,t); o.frequency.exponentialRampToValueAtTime(38,t+.35);
+  g.gain.setValueAtTime(.55,t); g.gain.exponentialRampToValueAtTime(.001,t+.5); o.connect(g); g.connect(dwAc.destination); o.start(t); o.stop(t+.55);
+  const n=dwAc.createBufferSource(), b=dwAc.createBuffer(1,Math.floor(dwAc.sampleRate*.4),dwAc.sampleRate), d=b.getChannelData(0);
+  for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);
+  const lp=dwAc.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=900; const ng=dwAc.createGain(); ng.gain.value=.25;
+  n.buffer=b; n.connect(lp); lp.connect(ng); ng.connect(dwAc.destination); n.start(t); }
+
+function dwSay(text){ const s=$("dw-say"); s.classList.add("fade"); setTimeout(()=>{ s.textContent=text; s.classList.remove("fade"); },260); }
+function dwPhase(t){ $("dw-phase").textContent=t; }
+function dwBeat(i){ [...document.querySelectorAll(".dw-beats i")].forEach((d,k)=>{ d.className = k<i ? "done" : k===i ? "now" : ""; }); }
+function dwBreath(s,sec){
+  if(reduceMotion) return;
+  orbbody.style.transformOrigin="140px 150px"; orbbody.style.transition=`transform ${sec}s ease-in-out`; orbbody.style.transform=`scale(${s})`;
+}
+function dwArms(cls){ [armL,armR].forEach(el=>{ el.classList.remove("wave","flail","yay","hug","dw-hold","dw-release"); if(cls){ void el.getBoundingClientRect(); el.classList.add(cls); } }); }
+function dwQuip(kind){
+  let q, tries=0;
+  do{ q=Math.floor(Math.random()*DW_QUIPS.length); tries++; } while(tries<20 && (q===dwLastQuip || (q===0 && kind!=="rock")));
+  dwLastQuip=q; return DW_QUIPS[q];
+}
+function dwDust(x,y){
+  if(reduceMotion) return;
+  for(let i=0;i<7;i++){ const c=document.createElementNS("http://www.w3.org/2000/svg","circle");
+    c.setAttribute("cx",x+(i-3)*7); c.setAttribute("cy",y-2); c.setAttribute("r",(2.5+Math.random()*2).toFixed(1));
+    c.setAttribute("fill","var(--faint)"); c.setAttribute("class","dw-dust"); c.style.setProperty("--dx",((i-3)*5)+"px");
+    dwGround.appendChild(c); setTimeout(()=>c.remove(),1000); }
+}
+                                           
+function dwChips(list){
+  const c=$("dw-chips"); c.innerHTML="";
+  return new Promise(res=>{ list.forEach(([txt,val],i)=>{
+    const b=document.createElement("button"); b.textContent=txt; b.style.animationDelay=(i*60)+"ms";
+    const col = DW_DOORS[val] ? DW_DOORS[val].col : null; if(col) b.style.borderColor=col;
+    b.onclick=(e)=>{ e.stopPropagation(); c.innerHTML=""; res(val); }; c.appendChild(b); }); });
+}
+                                                                                                   
+$("orbwrap").addEventListener("click", (e)=>{
+  if(!dwRunning) return;
+  e.stopPropagation(); e.preventDefault();
+  if(dwTapRes){ const r=dwTapRes; dwTapRes=null; r(); }
+}, true);
+
+                                                                               
+function dwAddMoss(kind){
+  checkGardenReset();
+  garden.push({t:Date.now(), k:"moss", obj:kind});
+  if(garden.length>200) garden=garden.slice(-200);
+  store.set("garden", garden);
+}
+function plantSprout(){
+  checkGardenReset();
+  garden.push({t:Date.now(), k:"sprout"});
+  if(garden.length>200) garden=garden.slice(-200);
+  store.set("garden", garden);
+}
+
+async function doorwayMinute(){
+  if(dwRunning || kidMode || sitting || busy || modal.classList.contains("open")) return;
+  dwRunning=true; busy=true; setPanic(false, true);
+  const tok=++dwTok;
+  const w=ms=>new Promise((res,rej)=>setTimeout(()=>tok===dwTok ? res() : rej("stop"), ms));
+  clearTimeout(dwGroundT); dwGround.classList.remove("gone"); dwGround.innerHTML=""; dwHeld.innerHTML="";
+  $("dw-chips").innerHTML=""; $("dw-say").textContent="";
+  document.body.classList.add("doorway");
+  try{
+    dwAudio(); dwPad(true);
+    dwBeat(-1); dwPhase("doorway"); setEyes("open"); setMouth("smile"); armAnim("r","wave");
+    dwSay("doorway.");
+    await w(3000);
+
+                                                          
+    dwBeat(0); dwPhase("arrive");
+    const ins=["breathe in with me…","in…","in…"], outs=["and a long one out.","and out, slower than you think.","and all the way out."];
+    for(let i=0;i<3;i++){
+      dwSay(ins[i]); setEyes("open"); setMouth("smile"); dwBreath(1.06,3); dwTide(760,3); await w(3000);
+      dwSay(outs[i]); setEyes("closed"); setMouth("o"); dwBreath(.95,4); dwTide(360,4); await w(4000);
+    }
+    dwBreath(1,1.2); setEyes("open"); setMouth("smile");
+
+                     
+    dwBeat(1); dwPhase("set it down");
+    const kind=pick(Object.keys(DW_HEAVY));
+    dwHeld.innerHTML=`<g transform="translate(140 73)">${DW_HEAVY[kind]}</g>`;
+    const held=dwHeld.firstElementChild;
+    if(!reduceMotion && held.animate) held.animate([{transform:"translate(140px,-70px)",opacity:0},{transform:"translate(140px,73px)",opacity:1}],{duration:850,easing:"cubic-bezier(.5,0,.8,1)"});
+    await w(750);
+    dwHeft.classList.add("dw-strain"); dwArms("dw-hold"); setEyes("strain"); setMouth("wavy");
+    dwSay("oof. this one's heavy. tap it when you're ready to put it down.");
+    let tapped=false;
+    await Promise.race([new Promise(res=>{ dwTapRes=()=>{ tapped=true; res(); }; }), w(6000)]);
+    dwTapRes=null;
+    if(!tapped){ dwSay("I'll do it. you just watch."); await w(900); }
+    dwHeld.innerHTML="";
+    dwGround.innerHTML=`<g transform="translate(230 246) rotate(6)">${DW_HEAVY[kind]}</g>`;
+    const down=dwGround.firstElementChild;
+    dwHeft.classList.remove("dw-strain"); dwArms("dw-release"); setEyes("closed"); setMouth("o");
+    if(!reduceMotion && down.animate){
+      down.animate([{transform:"translate(140px,66px) rotate(0deg)"},{transform:"translate(194px,56px) rotate(14deg)",offset:.35},
+                    {transform:"translate(230px,246px) rotate(6deg)"}],{duration:750,easing:"cubic-bezier(.45,0,.9,.55)"});
+      await w(750);
+      down.animate([{transform:"translate(230px,246px) rotate(6deg) scale(1.06,.92)"},{transform:"translate(230px,246px) rotate(6deg)"}],{duration:260});
+    }
+    dwThunk(); dwDust(230,246); dwAddMoss(kind);
+    await w(250);
+    dwHeft.classList.add("dw-light"); setEyes("happy"); setMouth("grin");
+    dwBell(1046.5,3,.13); dwBell(1568,3.2,.06,.08); dwTide(820,2.5);
+    await w(450);
+    dwSay(dwQuip(kind));
+    await w(4600);
+    dwArms(null);
+
+                     
+    dwBeat(2); dwPhase("turn toward"); dwSay("where are you heading?");
+    let door = await Promise.race([dwChips(Object.keys(DW_DOORS).map(k=>[DW_DOORS[k].label,k])), w(20000).then(()=>null)]);
+    let intent;
+    if(!door){ door="else"; intent="go gently"; $("dw-chips").innerHTML=""; dwBell(659.25,2.4,.08); }
+    else {
+      dwBell(659.25,2.4,.08); dwSay("and one small thing for it:");
+      const opts=[...DW_DOORS[door].pool].sort(()=>Math.random()-.5).slice(0,3);
+      intent = await Promise.race([dwChips(opts.map(o=>[o,o])), w(15000).then(()=>opts[0])]);
+      $("dw-chips").innerHTML=""; dwBell(783.99,2.6,.08);
+    }
+                                                                                   
+    const fx=48+Math.random()*30, f=document.createElementNS("http://www.w3.org/2000/svg","g");
+    f.setAttribute("transform",`translate(${fx.toFixed(1)} 248) scale(1.5)`);
+    f.innerHTML=`<g class="dw-grow">${doorBloomArt(door,false)}</g>`;
+    dwGround.appendChild(f);
+    logMission("doorway", {k:"door", door, intent});
+    dwBell(1046.5,3.4,.09,.3);
+    setEyes("happy"); setMouth("smile");
+    dwSay(`${intent}. planted.`);
+    await w(2600);
+
+                    
+    document.querySelectorAll(".dw-beats i").forEach(d=>d.className="done"); dwPhase("off you go");
+    dwSay("off you go."); armAnim("r","wave");
+    dwTide(1400,3); dwBell(dwRoot()*4,4,.07); dwBell(dwRoot()*5,4,.05,.12); dwBell(dwRoot()*6,4,.05,.24);
+    calm=clamp(calm+10,5,100); lastCheck=Date.now(); store.set("calm",calm); store.set("lastCheck",lastCheck);
+    await w(2600);
+  }catch(e){
+    if(e!=="stop") console.error(e);
+  }finally{
+    if(tok===dwTok) dwEnd(true);
+  }
+}
+function dwEnd(finished){
+  if(!dwRunning) return;
+  dwRunning=false; busy=false; dwTapRes=null;
+  dwPad(false);
+  document.body.classList.remove("doorway");
+  $("dw-chips").innerHTML=""; dwHeld.innerHTML="";
+  dwHeft.classList.remove("dw-strain","dw-light"); dwArms(null);
+  orbbody.style.transition=""; orbbody.style.transform="";
+                                                                                                
+  clearTimeout(dwGroundT);
+  dwGroundT=setTimeout(()=>{ dwGround.classList.add("gone"); setTimeout(()=>{ dwGround.innerHTML=""; dwGround.classList.remove("gone"); },1700); }, finished?30000:1500);
+  render(); applyMood();
+  if(finished) setTimeout(()=>{ if(!busy && !sitting && !dwRunning) think(pick(DW_AFTER), 14000); }, 9000);
+}
+$("doorbtn").addEventListener("click", doorwayMinute);
+$("dw-leave").addEventListener("click", ()=>{ dwTok++; dwEnd(false); say("stepped out. that's fine. the doorway's always here.", 8000); });
+
+                                                                                                   
+let discoTimer=null, discoOffT=null;
+function discoDrop(){
+  if(!document.body.classList.contains("panic") || busy || sitting || modal.classList.contains("open")) return;
+  const d=$("disco"); d.classList.add("on");
+  thought.classList.remove("show");                                                                       
+  setEyes("happy"); setMouth("grin"); armAnim("both","yay");
+  clearTimeout(discoOffT);
+  discoOffT=setTimeout(()=>{ d.classList.remove("on"); if(!busy && !sitting) applyMood(); }, 9000);
+}
+function scheduleDisco(){
+  clearTimeout(discoTimer);
+  if(!document.body.classList.contains("panic")) return;
+  discoTimer=setTimeout(()=>{ if(Math.random()<.4) discoDrop(); scheduleDisco(); }, rand(40,80)*1000);
+}
+function setPanic(on, quiet){
+  if(kidMode) on=false;
+  const was=document.body.classList.contains("panic");
+  document.body.classList.toggle("panic", on);
+  $("b-panic").textContent = on ? "back to the doorway" : "PANIC! AT THE JORD DISCO";
+  clearTimeout(discoTimer);
+  if(on){
+    if(!quiet) say("the full kit's out. breathe, ground, all of it. I'm right here.", 9000);
+    if(Math.random()<.3) discoTimer=setTimeout(()=>{ discoDrop(); scheduleDisco(); }, 1800);
+    else scheduleDisco();
+  } else {
+    clearTimeout(discoOffT); $("disco").classList.remove("on");
+    if(was && !quiet) say("back to the doorway. one minute, whenever you like.", 8000);
+  }
+}
+$("b-panic").addEventListener("click", ()=>setPanic(!document.body.classList.contains("panic")));
+
+                                                                             
+const doorNudgeIn=$("doornudge"), doorSoundIn=$("doorsound");
+let doorNudge = store.get("doorNudge", "");
+doorNudgeIn.value = doorNudge;
+doorNudgeIn.addEventListener("change", ()=>{
+  doorNudge = doorNudgeIn.value || "";
+  store.set("doorNudge", doorNudge);
+  say(doorNudge ? `a doorway nudge at ${doorNudge}, once a day. gently.` : "no doorway nudge. the door's still here whenever.", 8000);
+});
+doorSoundIn.checked = dwSound;
+doorSoundIn.addEventListener("change", ()=>{ dwSound=doorSoundIn.checked; store.set("doorSound", dwSound); });
+setInterval(()=>{
+  if(!doorNudge || kidMode) return;
+  const now=new Date(), hm=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
+  if(hm!==doorNudge || store.get("doorNudged","")===dayKey(now)) return;
+  store.set("doorNudged", dayKey(now));
+  const line=pick(DW_NUDGE);
+  if(!dwRunning && !sitting){ say(line, 15000); showToast(line); }
+  if("Notification" in window && Notification.permission==="granted" && document.hidden){
+    try{ new Notification("JORD",{body:line,tag:"jord-door",silent:false}); }catch(e){}
+  }
+}, 20000);
+                                              
+if(!kidMode && !store.get("b1Hello", false)){
+  store.set("b1Hello", true);
+  setTimeout(()=>{ if(!busy && !sitting) think("new: a doorway. one minute, any time you're switching to something. the old kit's behind the panic button.", 16000); }, 4000);
+}
+
                                                                                                                                                                                 
 const VIBE_MID_LO=32, VIBE_MID_HI=68;
 const VIBE_BANDS = [
@@ -3605,6 +4046,7 @@ reactToVibePreview(+vibeslider.value);
 
 $("b-logvibe").addEventListener("click", ()=>{
   const v=+vibeslider.value;
+  plantSprout();                                                                              
   vibes.push({t:Date.now(), v});
   if(vibes.length>800) vibes=vibes.slice(-800);
   store.set("vibes",vibes);
@@ -4131,6 +4573,7 @@ function applyActionWords(){
 }
 function applyKidMode(){
   document.body.classList.toggle("kid", kidMode);
+  if(kidMode) document.body.classList.remove("panic");                                                             
   const t=$("kidtoggle"); if(t) t.checked=kidMode;
   applyActionWords();
   showWish();
@@ -4422,13 +4865,15 @@ gardenResetSel.addEventListener("change", ()=>{
   if(gardenResetMode==="5am" && store.get("gardenDay",null)===null) store.set("gardenDay", gardenDayKey(new Date()));
 });
                                                                        
-function plantGarden(type){
+function plantGarden(type, extra){
   checkGardenReset();
   const golden=Math.random()<.05;
   const sym=(kidMode ? KID_SYM[type] : MISSION_ICON[type]) || MISSION_ICON[type] || "·";
                                                                                                                                                    
-  const entry={t:Date.now(), i:Math.floor(Math.random()*FLORA.length), golden, sym};
+  const entry={t:Date.now(), i:Math.floor(Math.random()*FLORA.length), golden, sym, type};
   if(kidMode) entry.kid=1;
+                                                                                      
+  if(extra) Object.assign(entry, extra);
   garden.push(entry);
   if(garden.length>200) garden=garden.slice(-200);
   store.set("garden", garden);
@@ -4436,45 +4881,118 @@ function plantGarden(type){
 }
                                                                                            
 function gseed(n){ const x=Math.sin(n)*43758.5453; return x-Math.floor(x); }
+                                                                                        
+function doorBloomArt(door, golden){
+                                                                                        
+  const d=DW_DOORS[door]||DW_DOORS.else, col=d.col;
+  const gold = golden ? `<path d="M 8 -27 v -4 M 6 -29 h 4" stroke="var(--sun)" stroke-width="1.3"/>` : "";
+  const petals=[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-21.6" rx="2.7" ry="4.4" transform="rotate(${a} 0 -17)"/>`).join("");
+  const centre = door==="kiddo"
+    ? `<path transform="translate(0 -19.7) scale(.36)" d="M 0 3 c -4 -5 -11 -1 -9 4 c 1 4 6 7 9 9 c 3 -2 8 -5 9 -9 c 2 -5 -5 -9 -9 -4 Z" fill="${col}" stroke="${col}" stroke-width="1"/>`
+    : `<circle cx="0" cy="-17" r="1.8" fill="${col}" stroke="none"/>`;
+  return `<g><path d="M 0 0 v -11 M 0 -5 q -4 -1 -6 -5" stroke="var(--leaf)" stroke-width="1.5"/><g stroke="${col}" stroke-width="1.5" fill="${col}" fill-opacity=".16">${petals}</g>${centre}${gold}</g>`;
+}
+                                                                                           
+function bloomArt(g){
+  if(g.k==="door") return doorBloomArt(g.door, g.golden);
+  return g.kid ? (g.golden ? KID_GOLDEN_FLOWER : KID_FLORA[g.i%KID_FLORA.length])
+               : (g.golden ? GOLDEN_FLOWER : FLORA[g.i%FLORA.length]);
+}
+function isBloom(g){ return !g.k || g.k==="door"; }
+function isKidWish(g){ return g.kid && (g.type==="wish" || (!g.type && g.sym==="✿")); }
+                                                                                                               
+function mossArt(g){
+  const kind=DW_HEAVY[g.obj] ? g.obj : "rock", [top,hw]=DW_HEAVY_TOP[kind];
+  const hrs=(Date.now()-(g.t||Date.now()))/3600000, lvl = hrs>=6 ? 3 : hrs>=3 ? 2 : hrs>=1 ? 1 : 0;
+  let moss="";
+  const n=[0,3,5,8][lvl];
+  for(let i=0;i<n;i++){
+    const x=(-hw + (2*hw)*(i+.5)/Math.max(n,1) + (gseed((g.t||0)+i*7)-.5)*4).toFixed(1);
+    const r=(2+gseed((g.t||0)+i*13)*2.2).toFixed(1);
+    moss+=`<circle cx="${x}" cy="${(top+1).toFixed(1)}" r="${r}" fill="var(--leaf)" fill-opacity=".55" stroke="none"/>`;
+  }
+  if(lvl>=2) moss+=`<path d="M ${(-hw*.4).toFixed(1)} ${top-1} v -6 M ${(-hw*.4).toFixed(1)} ${top-4} q -3 -1 -4 -3" stroke="var(--leaf)" stroke-width="1.2"/>`;
+  if(lvl>=3) moss+=`<g transform="translate(${(hw*.35).toFixed(1)} ${top-1}) scale(.45)">${doorBloomArt("else",false)}</g>`;
+  return `<g>${DW_HEAVY[kind]}${moss}</g>`;
+}
+const SPROUT_SVG = `<svg viewBox="-8 -14 16 15" fill="none" stroke-linecap="round" xmlns="http://www.w3.org/2000/svg"><path d="M 0 0 q -1 -6 -5 -9 M 0 0 q 0 -8 1 -12 M 0 0 q 2 -5 6 -7" stroke="var(--leaf)" stroke-width="1.4"/></svg>`;
+const STONE_SVG = `<svg viewBox="-16 -9 32 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M -13 2 q -1 -7 9 -8 q 10 -1 15 3 q 3 5 -3 8 q -10 3 -18 1 q -3 -1 -3 -4 Z" fill="var(--ghost)" stroke="var(--dim)" stroke-width="1.3"/></svg>`;
+const PAIRHEART_SVG = `<svg viewBox="-11 0 22 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M 0 3 c -4 -5 -11 -1 -9 4 c 1 4 6 7 9 9 c 3 -2 8 -5 9 -9 c 2 -5 -5 -9 -9 -4 Z" stroke="var(--bloom)" stroke-width="1.4" fill="var(--bloom)" fill-opacity=".35"/></svg>`;
+function gdTime(t){ return new Date(t).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}); }
 function renderGarden(){
   const field=$("gd-field");
   $("gd-empty").textContent = kp(
-    "the garden's bare for now. breathe, ground, accept, enjoy, sit — every one plants something new. fresh growth only: it all clears out at 5am.",
+    "the garden's bare for now. step through a doorway, log a vibe, or open the panic kit: it all grows something. fresh growth only: it clears out at 5am.",
     "nothing's growing yet. breathe, giggle, love, be magic — every one of them plants a flower. they go to sleep at 5 in the morning and we start again.");
   if(!garden.length){ $("gd-count").textContent=""; field.innerHTML=""; $("gd-empty").style.display="block"; return; }
   $("gd-empty").style.display="none";
                                                                  
-  const kidN = garden.filter(g=>g.kid).length, n = garden.length;
+  const blooms=garden.filter(isBloom), kidN = blooms.filter(g=>g.kid).length, n = blooms.length;
   $("gd-count").textContent = kidN && kidN < n
     ? `${n} bloom${n===1?"":"s"} today · ${kidN} with hearts · resets at 5am`
     : kidMode
       ? `${n} flower${n===1?"":"s"} today. we grew them.`
       : `${n} bloom${n===1?"":"s"} today · resets at 5am`;
-  field.innerHTML = garden.map((g,idx)=>{
+                                                                               
+  const pos=[]; let di=0, mi=0;
+  const mossIdx=[]; garden.forEach((g,idx)=>{ if(g.k==="moss") mossIdx.push(idx); });
+  const mossShown=new Set(mossIdx.slice(-12));
+  garden.forEach((g,idx)=>{
     const seed=(g.t||0)+idx+1;
-    const rx=(6+gseed(seed*0.9)*86).toFixed(1);                            
-                                                                                                                                                      
-    const ry=(15+gseed(seed*1.7+11)*74).toFixed(1);                       
-    const rot=((gseed(seed*2.3+5)-0.5)*32).toFixed(1);                  
-    const scale=(0.72+gseed(seed*3.1+7)*0.72).toFixed(2);
+    if(g.k==="door"){
+                                                                                                                        
+      const row=Math.floor(di/5), col=di%5;
+      const x=8+col*14, y=90-row*15+(col%2?-3:0);
+      pos[idx]={x, y, rot:0, scale:.95, stone:{x:x-3.2, y:y+1.5}, n:di++};
+    } else if(g.k==="moss"){
+      if(!mossShown.has(idx)){ pos[idx]=null; return; }
+      const p=mi++;
+      pos[idx]={x:91-(p%3)*8, y:95-Math.floor(p/3)*7, rot:((gseed(seed*2.3+5)-0.5)*10), scale:1};
+    } else if(g.k==="sprout"){
+      pos[idx]={x:6+gseed(seed*0.9)*86, y:30+gseed(seed*1.7+11)*62, rot:((gseed(seed*2.3+5)-0.5)*20), scale:.8+gseed(seed*3.1)*.5};
+    } else {
+                                                                                                                                                        
+      pos[idx]={x:6+gseed(seed*0.9)*86, y:15+gseed(seed*1.7+11)*74, rot:((gseed(seed*2.3+5)-0.5)*32), scale:0.72+gseed(seed*3.1+7)*0.72};
+    }
+  });
+                                                                                                                     
+  let pairHtml="";
+  const kd=garden.map((g,i)=>i).filter(i=>garden[i].k==="door" && garden[i].door==="kiddo");
+  const kw=garden.map((g,i)=>i).filter(i=>isKidWish(garden[i]));
+  if(kd.length && kw.length){
+    const a=kd[kd.length-1], b=kw[kw.length-1], pa=pos[a];
+    pos[b]={x:pa.x+6.5, y:pa.y, rot:-13, scale:.95};
+    pa.rot=13;
+    pairHtml=`<div class="gd-pairheart" style="left:${(pa.x+3.25).toFixed(1)}%;top:calc(${pa.y.toFixed(1)}% - 46px)">${PAIRHEART_SVG}</div>`;
+  }
+  field.innerHTML = garden.map((g,idx)=>{
+    const p=pos[idx]; if(!p) return "";
+    const seed=(g.t||0)+idx+1;
+    const at=`left:${p.x.toFixed(1)}%;top:${p.y.toFixed(1)}%;`;
+    if(g.k==="sprout"){
+      return `<div class="gd-sprout" data-idx="${idx}" style="${at}transform:translate(-50%,-100%) rotate(${p.rot.toFixed(1)}deg) scale(${p.scale.toFixed(2)})">${SPROUT_SVG}</div>`;
+    }
+    if(g.k==="moss"){
+      return `<div class="gd-moss" data-idx="${idx}" style="${at}transform:translate(-50%,-100%) rotate(${p.rot.toFixed(1)}deg);z-index:${300+idx}">`
+        + `<svg viewBox="-30 -42 60 46" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">${mossArt(g)}</svg></div>`;
+    }
     const hue=objHue(seed);
-                                                                            
-    const filt=(hue && !g.kid)?`filter:hue-rotate(${hue}deg);`:"";
+                                                                                          
+    const filt=(hue && !g.kid && g.k!=="door")?`filter:hue-rotate(${hue}deg);`:"";
     const delay=(gseed(seed*4.2+3)*5).toFixed(2);
-    const art = g.kid
-      ? (g.golden ? KID_GOLDEN_FLOWER : KID_FLORA[g.i%KID_FLORA.length])
-      : (g.golden ? GOLDEN_FLOWER : FLORA[g.i%FLORA.length]);
                                                                                       
     const tw = g.kid
       ? `<g class="gd-kid-tw" style="animation-delay:${(gseed(seed*5.5+2)*3.6).toFixed(2)}s"><path d="M 9 -22 v -3.4 M 7.3 -23.7 h 3.4" stroke="var(--sun)" stroke-width="1.1"/></g>`
       : "";
-    return `<div class="gd-flower${g.kid?" gd-kid":""}" style="left:${rx}%;top:${ry}%;transform:translate(-50%,-100%) rotate(${rot}deg) scale(${scale});z-index:${idx}">`
+    const stone = p.stone ? `<div class="gd-stone" data-idx="${idx}" style="left:${p.stone.x.toFixed(1)}%;top:${p.stone.y.toFixed(1)}%">${STONE_SVG}</div>` : "";
+    const cls = "gd-flower" + (g.kid?" gd-kid":"") + (g.k==="door"?" gd-door":"");
+    return stone + `<div class="${cls}" data-idx="${idx}" style="${at}transform:translate(-50%,-100%) rotate(${p.rot.toFixed(1)}deg) scale(${p.scale.toFixed(2)});z-index:${idx+1}">`
       + `<div class="gd-sway" style="animation-delay:${delay}s;${filt}">`
       + `<svg viewBox="-14 -26 28 34" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">`
-      + art + tw
+      + bloomArt(g) + tw
       + `<text x="0" y="6" text-anchor="middle" font-size="7" fill="var(--dim)" stroke="none" font-family="inherit">${g.sym||"·"}</text>`
       + `</svg></div></div>`;
-  }).join("");
+  }).join("") + pairHtml;
 }
                                                                                             
 function gardenWord(text, anchor){
@@ -4497,7 +5015,27 @@ function gardenWord(text, anchor){
   setTimeout(()=>{ w.classList.remove("show"); setTimeout(()=>w.remove(),450); }, 2400);
 }
 $("gd-field").addEventListener("click", (e)=>{
+                                                                                                                
+  const other=e.target.closest(".gd-stone,.gd-moss,.gd-sprout");
+  if(other){
+    const g=garden[+other.dataset.idx]; if(!g) return;
+    if(other.classList.contains("gd-stone")){
+      gardenWord(kidMode ? "a stepping stone. big Jord went through a door here."
+                         : `${gdTime(g.t)} · ${(DW_DOORS[g.door]||DW_DOORS.else).label}. you went through a door here.`, other);
+    } else if(other.classList.contains("gd-moss")){
+      const nm=DW_HEAVY_NAME[g.obj]||"thing";
+      gardenWord(kidMode ? pick([`a ${nm}! it's growing moss. moss is very soft.`,`big Jord put this ${nm} down. it's having a nap.`])
+        : `the ${nm} you put down at ${gdTime(g.t)}. ${pick(["it's mossy now.","it's doing fine without you.","still not your job to carry.","the moss is winning. good."])}`, other);
+    } else {
+      gardenWord(kidMode ? "a tiny bit of grass. hello, grass." : pick(["you checked in here. that's all this means.","a vibe was logged. no score, just grass.","grass. it doesn't know what number you picked."]), other);
+    }
+    return;
+  }
   const fl=e.target.closest(".gd-flower"); if(!fl) return;
+  if(fl.classList.contains("gd-door")){
+    const g=garden[+fl.dataset.idx], d=g && (DW_DOORS[g.door]||DW_DOORS.else);
+    if(g){ gardenWord(kidMode ? pick(d.kid) : `${d.label} · ${g.intent||"go gently"}`, fl); return; }
+  }
   const sway=fl.querySelector(".gd-sway");
   if(!reduceMotion && sway){
     sway.classList.remove("pop"); void sway.getBoundingClientRect(); sway.classList.add("pop");
@@ -5011,24 +5549,23 @@ function populateKeepsake(){
                                                                                  
   const KS_MAXBLOOM=12;
   let gardenHtml;
-  if(garden.length){
-    const shown=garden.slice(0,KS_MAXBLOOM);
+  const ksBlooms=garden.filter(isBloom);
+  if(ksBlooms.length){
+    const shown=ksBlooms.slice(0,KS_MAXBLOOM);
     const blooms=shown.map((g,idx)=>{
       const seed=(g.t||0)+idx+1;
       const rot=((gseed(seed*2.3+5)-0.5)*22).toFixed(1);                   
       const scale=(0.8+gseed(seed*3.1+7)*0.4).toFixed(2);                
       const hue=objHue(seed);
-      const filt=(hue && !g.kid)?`filter:hue-rotate(${hue}deg);`:"";
-      const artf = g.kid
-        ? (g.golden ? KID_GOLDEN_FLOWER : KID_FLORA[g.i%KID_FLORA.length])
-        : (g.golden ? GOLDEN_FLOWER : FLORA[g.i%FLORA.length]);
+      const filt=(hue && !g.kid && g.k!=="door")?`filter:hue-rotate(${hue}deg);`:"";
+      const artf = bloomArt(g);
       return `<svg viewBox="-14 -26 28 34" style="transform:rotate(${rot}deg) scale(${scale});transform-origin:50% 100%;${filt}" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">`
         + artf
         + `<text x="0" y="6" text-anchor="middle" font-size="6" fill="var(--dim)" stroke="none" font-family="inherit">${g.sym||"·"}</text>`
         + `</svg>`;
     }).join("");
-    const n=garden.length;
-    gardenHtml = `<div class="ks-garden"><div class="ksg-head">today's garden · ${n} bloom${n===1?"":"s"}${n>KS_MAXBLOOM?` (${KS_MAXBLOOM} shown)`:""}</div>`
+    const n=ksBlooms.length;
+    gardenHtml =`<div class="ks-garden"><div class="ksg-head">today's garden · ${n} bloom${n===1?"":"s"}${n>KS_MAXBLOOM?` (${KS_MAXBLOOM} shown)`:""}</div>`
       + `<div class="ksg-row">${blooms}</div></div>`;
   } else {
     gardenHtml = `<div class="ks-garden"><div class="ksg-none">no blooms yet today — the soil's just resting.</div></div>`;
@@ -5182,12 +5719,13 @@ function populateKidPage(){
     ? saved.w
     : "today we just are, and that is plenty.";
                                                                                
-  const hers=garden.filter(g=>g.kid).slice(-10);
+                                                                                     
+  const hers=garden.filter(g=>(g.kid && isBloom(g)) || (g.k==="door" && g.door==="kiddo")).slice(-10);
   const grew = hers.length
     ? `<div class="jp-row">${hers.map((g,idx)=>{
         const seed=(g.t||0)+idx+1;
         const rot=((gseed(seed*2.3+5)-0.5)*20).toFixed(1);
-        const art2=g.golden ? KID_GOLDEN_FLOWER : KID_FLORA[g.i%KID_FLORA.length];
+        const art2=bloomArt(g);
         return `<svg viewBox="-14 -26 28 34" style="transform:rotate(${rot}deg)" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">${art2}</svg>`;
       }).join("")}</div>`
     : `<div class="jp-none">nothing planted yet today. there's still time.</div>`;
@@ -5225,18 +5763,17 @@ function populateGardenPage(){
   }).join("");
 
   let field;
-  if(garden.length){
-    const blooms=garden.map((g,idx)=>{
+  const gpBlooms=garden.filter(isBloom);
+  if(gpBlooms.length){
+    const blooms=gpBlooms.map((g,idx)=>{
       const seed=(g.t||0)+idx+1;
       const rx=(6+gseed(seed*0.9)*86).toFixed(1);                                                  
       const ry=(8+gseed(seed*1.7+11)*80).toFixed(1);                       
       const rot=((gseed(seed*2.3+5)-0.5)*32).toFixed(1);                  
       const scale=(0.72+gseed(seed*3.1+7)*0.72).toFixed(2);
       const hue=objHue(seed);
-      const filt=(hue && !g.kid)?`filter:hue-rotate(${hue}deg);`:"";
-      const art = g.kid
-        ? (g.golden ? KID_GOLDEN_FLOWER : KID_FLORA[g.i%KID_FLORA.length])
-        : (g.golden ? GOLDEN_FLOWER : FLORA[g.i%FLORA.length]);
+      const filt=(hue && !g.kid && g.k!=="door")?`filter:hue-rotate(${hue}deg);`:"";
+      const art = bloomArt(g);
       return `<div class="gp-flower" style="left:${rx}%;top:${ry}%;transform:translate(-50%,-100%) rotate(${rot}deg) scale(${scale});z-index:${idx}">`
         + `<svg viewBox="-14 -26 28 34" style="${filt}" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">`
         + art
@@ -5248,7 +5785,7 @@ function populateGardenPage(){
                                                                             
     field = `<div class="gp-field"><div class="gp-none">no blooms yet today — the soil's just resting. someone still stopped by.</div>${visHtml}</div>`;
   }
-  const n=garden.length;
+  const n=gpBlooms.length;
   populateKidPage();
   $("tr-gardenpage").innerHTML =
       `<div class="gp-head">JORD · the garden, right now</div>`
